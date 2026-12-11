@@ -1,0 +1,30 @@
+# Rebuilds the generated art (Resources/ and web/assets/) on a macOS runner, because the cutout tool
+# (tools/cutout.swift, Apple Vision) only runs on macOS. Manual only. Uploads both folders as a workflow artifact:
+# download them and copy them back into the repo (Resources/ for the Mac/Windows apps, web/assets/ for the web and Windows
+# versions). Run it on a branch: Actions → Build assets → Run workflow → choose the branch.
+name: Build assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pillow
+        run: python3 -m pip install --disable-pip-version-check Pillow
+      - name: Sprites (Resources/)
+        run: python3 tools/build_sprites.py
+      - name: Web assets (web/assets/)
+        run: python3 tools/build_web_assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LuluPet-built-assets
+          path: |
+            Resources/
+            web/assets/
+          retention-days: 7
