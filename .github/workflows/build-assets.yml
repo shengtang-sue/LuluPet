@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pillow
-        run: python3 -m pip install --disable-pip-version-check Pillow
+        run: python3 -m pip install --disable-pip-version-check Pillow numpy
       - name: Sprites (Resources/)
         run: python3 tools/build_sprites.py
       - name: Web assets (web/assets/)
