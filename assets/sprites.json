@@ -1798,29 +1798,15 @@
     },
     "weather": {
       "rain": [
-        "sohu_152",
-        "baidu_108",
         "wx_R04"
       ],
       "hot": [
-        "baidu_005",
-        "sohu_093",
-        "tenor_054",
-        {
-          "gif": "sohu_125",
-          "frames": [
-            0,
-            16
-          ]
-        },
-        "baidu_022",
         "wx_H08",
         "wx_H09"
       ],
       "cold": [
         "wx_C01",
         "wx_C02",
-        "baidu_049",
         "wx_C05",
         "wx_C06",
         {
@@ -1831,12 +1817,6 @@
       "windy": [
         "wx_G01",
         "wx_G02"
-      ],
-      "cloudy": [
-        {
-          "gif": "baidu_041",
-          "scale": 0.88
-        }
       ]
     }
   }
